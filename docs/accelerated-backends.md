@@ -1,7 +1,7 @@
 # Optional inference backends
 
-This branch starts from main commit `5ed0861` and adds backend selection to
-the existing four-voice plugin.
+OmaYap offers two optional accelerated backends for the four pinned Medium
+Piper voices. All eight catalog voices work in CPU-only mode.
 
 ## Device paths
 

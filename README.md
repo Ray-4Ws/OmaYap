@@ -98,7 +98,7 @@ F10 and Ctrl+F10 are installed by setup rather than by the plugin manifest
 because Omarchy plugin installation does not modify keybindings. The bar
 widget defaults to the right section and cannot be duplicated.
 
-### Backend selection (local development branch)
+### Backend selection
 
 The bar menu's **Backend** selector offers **CPU only**, **CPU + NPU**, and
 **GPU**. CPU is the default and supports all eight voices. Choosing a High
@@ -211,12 +211,11 @@ file; symlinks, FIFOs, and non-private objects are rejected.
 
 Each new playback stream begins with a 160 ms silent PCM lead-in so USB,
 Bluetooth, and power-saving audio paths can wake without clipping the first
-spoken character. The bundled voices are CPU-based and English-only. There is no cloud TTS
-endpoint, language detection, document import, pause/seek UI, arbitrary-model
-input, multi-speaker selection, accelerator/NPU path, preview, or voice
-marketplace. OCR remains local to Omarchy's installed capture tools; it does
-not upload screenshots or recognized text. The checked-in catalog and its
-official links are in [`share/voices.json`](share/voices.json). The voice
+spoken character. All eight downloadable voices are English and work offline
+after installation. See [backend selection](#backend-selection) for CPU, GPU,
+and NPU compatibility. OCR runs locally through Omarchy's installed capture
+tools without uploading screenshots or recognized text. The checked-in catalog
+and its official links are in [`share/voices.json`](share/voices.json). The voice
 files are distributed by the official [Piper voice repository](https://huggingface.co/rhasspy/piper-voices).
 For clear attribution and terms disclosure, the eight shipped choices link to
 their official model cards and dataset terms here:
@@ -242,6 +241,13 @@ stamp changes:
 omarchy plugin update omayap.read-aloud --yes
 ~/.config/omarchy/plugins/omayap.read-aloud/bin/setup
 ```
+
+If Omarchy reports that it cannot fast-forward an install from before the
+repository's history rewrite, back up any edits inside the plugin checkout, run
+`omarchy plugin remove omayap.read-aloud`, and follow [Install](#install) again.
+This replaces the checkout and keeps the models and settings stored separately
+under `~/.local/share/omayap-read-aloud/` and `~/.config/omayap-read-aloud/`
+(or the corresponding XDG directories).
 
 If an update succeeds but the bar still shows the previous OmaYap interface,
 restart the Omarchy shell once so its long-running QML process loads the new
@@ -277,6 +283,10 @@ the live Hyprland configuration:
 ```bash
 tests/run
 ```
+
+GitHub Actions runs the headless suite on pull requests targeting `main` and on
+pushes to `main`. Run the same script on Omarchy to include desktop-specific
+manifest validation and QML linting when those tools are available.
 
 The rationale for retaining the current Python backend is recorded in
 [`docs/native-backend-decision.md`](docs/native-backend-decision.md). The
